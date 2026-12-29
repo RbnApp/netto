@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Netto">
+  <defs>
+    <linearGradient id="zemin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14504F"/>
+      <stop offset="1" stop-color="#082625"/>
+    </linearGradient>
+    <linearGradient id="altin" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F0D9A0"/>
+      <stop offset="1" stop-color="#C99A4B"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#zemin)"/>
+  <g fill="#F6F1E6">
+    <rect x="64" y="62" width="38" height="20" rx="4"/>
+    <rect x="162" y="62" width="30" height="20" rx="4"/>
+    <rect x="64" y="90" width="60" height="20" rx="4"/>
+    <rect x="162" y="90" width="30" height="20" rx="4"/>
+    <rect x="64" y="118" width="30" height="20" rx="4"/>
+    <rect x="162" y="118" width="30" height="20" rx="4"/>
+    <rect x="64" y="146" width="30" height="20" rx="4"/>
+    <rect x="132" y="146" width="60" height="20" rx="4"/>
+    <rect x="64" y="174" width="30" height="20" rx="4"/>
+    <rect x="154" y="174" width="38" height="20" rx="4"/>
+  </g>
+  <rect x="108" y="118" width="40" height="20" rx="4" fill="url(#altin)"/>
+</svg>

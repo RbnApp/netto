@@ -1,0 +1,135 @@
+<UserControl x:Class="Netto.Views.OverviewView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="clr-namespace:Netto.Views"
+             xmlns:core="clr-namespace:Netto.Core">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+        <StackPanel Margin="{StaticResource PagePadding}">
+            <DockPanel Margin="{StaticResource GapBottom}">
+                <WrapPanel DockPanel.Dock="Right" HorizontalAlignment="Right">
+                    <views:MonthPicker x:Name="Months" Margin="{StaticResource GapRight}"/>
+                    <ComboBox x:Name="Scope" SelectedIndex="0" Width="{StaticResource ChoiceWidth}" Margin="{StaticResource GapRight}">
+                        <ComboBoxItem Content="{x:Static core:Strings.ScopeMonth}"/>
+                        <ComboBoxItem Content="{x:Static core:Strings.ScopeYear}"/>
+                        <ComboBoxItem Content="{x:Static core:Strings.ScopeAllChoice}"/>
+                    </ComboBox>
+                    <Button x:Name="ExportButton" Content="{x:Static core:Strings.ExportExcel}" Click="Export_Click"/>
+                </WrapPanel>
+                <TextBlock Text="{x:Static core:Strings.Overview}" Style="{StaticResource Title}"/>
+            </DockPanel>
+
+            <UniformGrid Columns="3" Margin="0,0,-12,0">
+                <Border Style="{StaticResource Card}" Margin="{StaticResource CardGap}">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static core:Strings.CashIncome}" Style="{StaticResource Section}" Margin="0"/>
+                        <TextBlock x:Name="CashIncome" Style="{StaticResource Figure}"/>
+                        <TextBlock x:Name="IncomeNote" Style="{StaticResource Note}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="{StaticResource CardGap}">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static core:Strings.Expense}" Style="{StaticResource Section}" Margin="0"/>
+                        <TextBlock x:Name="Expense" Style="{StaticResource Figure}"/>
+                        <TextBlock Text="{x:Static core:Strings.ExpenseHint}" Style="{StaticResource Note}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="{StaticResource CardGap}">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static core:Strings.CashBalance}" Style="{StaticResource Section}" Margin="0"/>
+                        <TextBlock x:Name="CashBalance" Style="{StaticResource Figure}"/>
+                        <TextBlock Text="{x:Static core:Strings.CashBalanceHint}" Style="{StaticResource Note}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="{StaticResource CardGap}">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static core:Strings.SalesCount}" Style="{StaticResource Section}" Margin="0"/>
+                        <TextBlock x:Name="SoldQuantity" Style="{StaticResource Figure}"/>
+                        <TextBlock x:Name="ReturnNote" Style="{StaticResource Note}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="{StaticResource CardGap}">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static core:Strings.Revenue}" Style="{StaticResource Section}" Margin="0"/>
+                        <TextBlock x:Name="Revenue" Style="{StaticResource Figure}"/>
+                        <TextBlock Text="{x:Static core:Strings.RevenueHint}" Style="{StaticResource Note}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="{StaticResource CardGap}" BorderBrush="{StaticResource Gold}">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static core:Strings.NetProfit}" Style="{StaticResource Section}" Margin="0"/>
+                        <TextBlock x:Name="NetProfit" Style="{StaticResource Figure}"/>
+                        <TextBlock Text="{x:Static core:Strings.NetProfitHint}" Style="{StaticResource Note}"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- The bottom line across the full width, under the six figures it is built from. -->
+            <Border Style="{StaticResource Card}" Margin="{StaticResource GapBottom}" BorderBrush="{StaticResource Gold}">
+                <StackPanel>
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Left" Margin="{StaticResource FieldGap}">
+                            <TextBlock Text="{x:Static core:Strings.ShopProfit}" Style="{StaticResource Section}" Margin="0"/>
+                            <TextBlock x:Name="ShopTotal" Style="{StaticResource Figure}"/>
+                        </StackPanel>
+                        <UniformGrid Rows="1" VerticalAlignment="Center" Margin="{StaticResource PanelGap}">
+                            <StackPanel>
+                                <TextBlock Text="{x:Static core:Strings.ShopSalesProfit}" Style="{StaticResource Note}"/>
+                                <TextBlock x:Name="ShopSales"/>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="{x:Static core:Strings.ShopOtherIncome}" Style="{StaticResource Note}"/>
+                                <TextBlock x:Name="ShopIncome"/>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="{x:Static core:Strings.ShopExpense}" Style="{StaticResource Note}"/>
+                                <TextBlock x:Name="ShopExpense"/>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="{x:Static core:Strings.ShopSpreadPart}" Style="{StaticResource Note}"/>
+                                <TextBlock x:Name="ShopSpread"/>
+                            </StackPanel>
+                        </UniformGrid>
+                    </DockPanel>
+                    <TextBlock Text="{x:Static core:Strings.ShopProfitHint}" Style="{StaticResource Note}"/>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Style="{StaticResource Note}" Margin="{StaticResource GapBottom}" Text="{x:Static core:Strings.OverviewNote}"/>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="3*"/>
+                </Grid.ColumnDefinitions>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static core:Strings.ExpenseBreakdown}" Style="{StaticResource Section}"/>
+                        <StackPanel x:Name="CategoryRows"/>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static core:Strings.SalesByMarketplace}" Style="{StaticResource Section}"/>
+                        <Grid x:Name="MarketplaceGrid"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Border Style="{StaticResource Card}" Margin="{StaticResource GapTop}">
+                <StackPanel>
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <Border Width="10" Height="10" VerticalAlignment="Center" Background="{StaticResource Petrol}" Margin="{StaticResource GapRight}"/>
+                            <TextBlock Text="{x:Static core:Strings.CashIncome}" Style="{StaticResource Note}" VerticalAlignment="Center" Margin="{StaticResource GapRight}"/>
+                            <Border Width="10" Height="10" VerticalAlignment="Center" Background="{StaticResource Gold}" Margin="{StaticResource GapRight}"/>
+                            <TextBlock Text="{x:Static core:Strings.Expense}" Style="{StaticResource Note}" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <TextBlock Text="{x:Static core:Strings.LastSixMonths}" Style="{StaticResource Section}"/>
+                    </DockPanel>
+                    <UniformGrid x:Name="Chart" Rows="1"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

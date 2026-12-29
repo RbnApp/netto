@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>$(Product)</AssemblyName>
+    <RootNamespace>Netto</RootNamespace>
+    <ApplicationIcon>..\brand\netto.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+  <!-- Trial builds only: lets NETTO_UPDATE_SOURCE point the updater at a local stand-in for GitHub. -->
+  <PropertyGroup Condition="'$(UpdateTest)'=='true'">
+    <DefineConstants>$(DefineConstants);NETTO_UPDATE_TEST</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16" />
+    <!-- Pinned so System.Memory and Unsafe agree on net48 (the older transitive pair does not load). -->
+    <PackageReference Include="System.Memory" Version="4.6.3" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Resource Include="..\brand\netto.ico" Link="netto.ico" />
+    <Resource Include="..\brand\netto-logo-256.png" Link="netto-logo.png" />
+  </ItemGroup>
+</Project>

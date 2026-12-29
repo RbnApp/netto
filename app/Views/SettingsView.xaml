@@ -1,0 +1,98 @@
+<UserControl x:Class="Netto.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:core="clr-namespace:Netto.Core">
+    <DockPanel Margin="{StaticResource PagePadding}">
+        <TextBlock DockPanel.Dock="Top" Text="{x:Static core:Strings.Settings}" Style="{StaticResource Title}" Margin="{StaticResource GapBottom}"/>
+        <TabControl>
+            <TabItem Header="{x:Static core:Strings.Categories}">
+                <DockPanel>
+                    <WrapPanel DockPanel.Dock="Bottom" Margin="{StaticResource GapTop}">
+                        <Button x:Name="AddCategoryButton" Content="{x:Static core:Strings.AddCategory}" Style="{StaticResource Primary}" Margin="{StaticResource GapRight}"/>
+                        <Button x:Name="EditCategoryButton" Content="{x:Static core:Strings.Rename}" Margin="{StaticResource GapRight}"/>
+                        <Button x:Name="ToggleCategoryButton" Content="{x:Static core:Strings.ToggleActive}" Margin="{StaticResource GapRight}"/>
+                        <Button x:Name="DeleteCategoryButton" Content="{x:Static core:Strings.Delete}"/>
+                    </WrapPanel>
+                    <TextBlock DockPanel.Dock="Top" Style="{StaticResource Note}" Margin="{StaticResource GapBottom}" Text="{x:Static core:Strings.CategoriesNote}"/>
+                    <DataGrid x:Name="CategoryList">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="{x:Static core:Strings.Category}" Binding="{Binding Name}" Width="*" ElementStyle="{StaticResource TrimmedCell}"/>
+                            <DataGridTextColumn Header="{x:Static core:Strings.Kind}" Binding="{Binding Kind, Converter={StaticResource Kind}}"/>
+                            <DataGridCheckBoxColumn Header="{x:Static core:Strings.InProfit}" Binding="{Binding InProfit}"/>
+                            <DataGridCheckBoxColumn Header="{x:Static core:Strings.Active}" Binding="{Binding Active}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+            <TabItem Header="{x:Static core:Strings.Marketplaces}">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Style="{StaticResource Note}" Margin="{StaticResource GapBottom}" Text="{x:Static core:Strings.RatesNote}"/>
+                    <WrapPanel DockPanel.Dock="Bottom" Margin="{StaticResource GapTop}">
+                        <Button x:Name="AddMarketplaceButton" Content="{x:Static core:Strings.AddMarketplace}" Style="{StaticResource Primary}" Margin="{StaticResource GapRight}"/>
+                        <Button x:Name="EditMarketplaceButton" Content="{x:Static core:Strings.EditMarketplace}" Margin="{StaticResource GapRight}"/>
+                        <Button x:Name="ToggleMarketplaceButton" Content="{x:Static core:Strings.ToggleActive}" Margin="{StaticResource GapRight}"/>
+                        <Button x:Name="DeleteMarketplaceButton" Content="{x:Static core:Strings.Delete}"/>
+                    </WrapPanel>
+                    <DataGrid x:Name="MarketplaceList">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="{x:Static core:Strings.Marketplace}" Binding="{Binding Name}" Width="*" ElementStyle="{StaticResource TrimmedCell}"/>
+                            <DataGridTextColumn Header="{x:Static core:Strings.CommissionPercent}" Binding="{Binding CommissionBp, Converter={StaticResource Percent}}"
+                                                HeaderStyle="{StaticResource RightHeader}" ElementStyle="{StaticResource RightCell}"/>
+                            <DataGridCheckBoxColumn Header="{x:Static core:Strings.Active}" Binding="{Binding Active}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+            <TabItem Header="{x:Static core:Strings.BackupAndData}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+                    <StackPanel>
+                        <Border Style="{StaticResource Card}" Margin="{StaticResource GapBottom}">
+                            <StackPanel>
+                                <TextBlock Text="{x:Static core:Strings.BackupTitle}" Style="{StaticResource Section}"/>
+                                <TextBlock Style="{StaticResource Note}" Text="{x:Static core:Strings.BackupHint}"/>
+                                <Button x:Name="BackupButton" Content="{x:Static core:Strings.BackupButton}" Style="{StaticResource Primary}" HorizontalAlignment="Left" Margin="{StaticResource GapTop}"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}" Margin="{StaticResource GapBottom}">
+                            <StackPanel>
+                                <TextBlock Text="{x:Static core:Strings.RestoreTitle}" Style="{StaticResource Section}"/>
+                                <TextBlock Style="{StaticResource Note}" Text="{x:Static core:Strings.RestoreHint}"/>
+                                <Button x:Name="RestoreButton" Content="{x:Static core:Strings.RestoreButton}" HorizontalAlignment="Left" Margin="{StaticResource GapTop}"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="{x:Static core:Strings.DataFolder}" Style="{StaticResource Section}"/>
+                                <TextBlock x:Name="DataPath" Style="{StaticResource Note}"/>
+                                <Button x:Name="OpenFolderButton" Content="{x:Static core:Strings.OpenDataFolder}" HorizontalAlignment="Left" Margin="{StaticResource GapTop}"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem Header="{x:Static core:Strings.UpdateTab}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+                    <StackPanel>
+                        <Border Style="{StaticResource Card}" Margin="{StaticResource GapBottom}">
+                            <StackPanel>
+                                <TextBlock x:Name="InstalledVersion" Style="{StaticResource Section}"/>
+                                <TextBlock x:Name="UpdateResult" Style="{StaticResource Note}"/>
+                                <WrapPanel Margin="{StaticResource GapTop}">
+                                    <Button x:Name="CheckUpdateButton" Content="{x:Static core:Strings.CheckUpdates}" Margin="{StaticResource GapRight}"/>
+                                    <Button x:Name="InstallUpdateButton" Content="{x:Static core:Strings.UpdateButton}" Style="{StaticResource Primary}"/>
+                                </WrapPanel>
+                                <TextBlock Style="{StaticResource Note}" Margin="{StaticResource GapTop}" Text="{x:Static core:Strings.UpdateHint}"/>
+                            </StackPanel>
+                        </Border>
+                        <Border x:Name="NotesCard" Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock x:Name="NotesTitle" Style="{StaticResource Section}"/>
+                                <TextBlock x:Name="NotesText" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</UserControl>

@@ -1,0 +1,50 @@
+<UserControl x:Class="Netto.Views.SalesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="clr-namespace:Netto.Views"
+             xmlns:core="clr-namespace:Netto.Core">
+    <DockPanel Margin="{StaticResource PagePadding}">
+        <DockPanel DockPanel.Dock="Top" Margin="{StaticResource GapBottom}">
+            <Button x:Name="NewSaleButton" DockPanel.Dock="Right" Content="{x:Static core:Strings.NewSale}" Style="{StaticResource Primary}" ToolTip="Ctrl+N"/>
+            <TextBlock Text="{x:Static core:Strings.Sales}" Style="{StaticResource Title}"/>
+        </DockPanel>
+
+        <WrapPanel DockPanel.Dock="Top">
+            <views:MonthPicker x:Name="Months" Margin="{StaticResource ToolGap}"/>
+            <CheckBox x:Name="AllMonths" Content="{x:Static core:Strings.AllMonths}" Margin="{StaticResource ToolGap}"/>
+            <ComboBox x:Name="MarketplaceFilter" Width="{StaticResource ChoiceWidth}" Margin="{StaticResource ToolGap}"/>
+            <StackPanel Orientation="Horizontal" Margin="{StaticResource ToolGap}">
+                <Label Content="{x:Static core:Strings.SearchLabel}" Target="{Binding ElementName=Search}" VerticalAlignment="Center"/>
+                <TextBox x:Name="Search" Width="{StaticResource SearchWidth}" ToolTip="{x:Static core:Strings.SalesSearchHint}"/>
+            </StackPanel>
+        </WrapPanel>
+
+        <DockPanel DockPanel.Dock="Bottom" Margin="{StaticResource GapTop}">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+                <Button x:Name="EditButton" Content="{x:Static core:Strings.Edit}" Margin="{StaticResource GapRight}"/>
+                <Button x:Name="DeleteButton" Content="{x:Static core:Strings.Delete}"/>
+            </StackPanel>
+            <TextBlock x:Name="Totals" VerticalAlignment="Center" TextWrapping="Wrap" Margin="{StaticResource GapRight}"/>
+        </DockPanel>
+
+        <Grid>
+            <DataGrid x:Name="List">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="{x:Static core:Strings.Date}" Binding="{Binding Sale.Date, StringFormat=dd.MM.yyyy}" SortMemberPath="Sale.Date"/>
+                    <DataGridTextColumn Header="{x:Static core:Strings.Marketplace}" Binding="{Binding Sale.MarketplaceName}"/>
+                    <DataGridTextColumn Header="{x:Static core:Strings.ProductColumn}" Binding="{Binding Sale.ProductName}" Width="*" MinWidth="90" ElementStyle="{StaticResource TrimmedCell}"/>
+                    <DataGridTextColumn Header="{x:Static core:Strings.Quantity}" Binding="{Binding Sale.Quantity}"
+                                        HeaderStyle="{StaticResource RightHeader}" ElementStyle="{StaticResource RightCell}"/>
+                    <DataGridTextColumn Header="{x:Static core:Strings.Revenue}" Binding="{Binding Result.Revenue, Converter={StaticResource Money}}" SortMemberPath="Result.Revenue"
+                                        HeaderStyle="{StaticResource RightHeader}" ElementStyle="{StaticResource RightCell}"/>
+                    <DataGridTextColumn Header="{x:Static core:Strings.Payout}" Binding="{Binding Result.Payout, Converter={StaticResource Money}}" SortMemberPath="Result.Payout"
+                                        HeaderStyle="{StaticResource RightHeader}" ElementStyle="{StaticResource RightCell}"/>
+                    <DataGridTextColumn Header="{x:Static core:Strings.NetProfit}" Binding="{Binding Result.NetProfit, Converter={StaticResource Money}}" SortMemberPath="Result.NetProfit"
+                                        HeaderStyle="{StaticResource RightHeader}" ElementStyle="{StaticResource RightCell}"/>
+                    <DataGridTextColumn Header="{x:Static core:Strings.Status}" Binding="{Binding StatusName}"/>
+                </DataGrid.Columns>
+            </DataGrid>
+            <TextBlock x:Name="Empty" Style="{StaticResource EmptyMessage}"/>
+        </Grid>
+    </DockPanel>
+</UserControl>

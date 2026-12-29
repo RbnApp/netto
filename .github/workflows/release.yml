@@ -1,0 +1,73 @@
+# Release pipeline: pushing the tag v<version> (version in Directory.Build.props) runs installer\build.ps1
+# (tests -> build -> setup) and publishes the setup file as a GitHub Release. A red test means no release.
+# The program reads that release: asset name Netto-Setup-<version>.exe and the asset's SHA-256 "digest",
+# which GitHub fills in by itself. The notes are the "## <version>" section of CHANGELOG.md.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the tag against the version and read the notes
+        id: v
+        run: |
+          V=$(sed -n 's/.*<Version>\([^<]*\)<\/Version>.*/\1/p' Directory.Build.props | tr -d '[:space:]')
+          if [ "$GITHUB_REF_NAME" != "v$V" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version $V in Directory.Build.props."
+            exit 1
+          fi
+          awk -v v="$V" '{ sub(/\r$/, "") } $0 ~ "^## " v "( |$)" {f=1; next} /^## /{f=0} f' CHANGELOG.md > notes.md
+          if ! grep -q '[^[:space:]]' notes.md; then
+            echo "::error::CHANGELOG.md has no '## $V' section."
+            exit 1
+          fi
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Install Inno Setup 6 and its Turkish messages if missing
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $folder = "${env:ProgramFiles(x86)}\Inno Setup 6"
+          if (-not (Test-Path "$folder\ISCC.exe")) {
+            choco install innosetup --no-progress -y
+            if ($LASTEXITCODE -ne 0) { throw 'Inno Setup could not be installed.' }
+          }
+          $turkish = "$folder\Languages\Turkish.isl"
+          if (-not (Test-Path $turkish)) {
+            Invoke-WebRequest https://raw.githubusercontent.com/jrsoftware/issrc/is-6_4_3/Files/Languages/Turkish.isl -OutFile $turkish
+          }
+
+      - name: Test and build the setup
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File installer\build.ps1
+
+      - name: Create release
+        run: |
+          V=${{ steps.v.outputs.version }}
+          SETUP="Netto-Setup-$V.exe"
+          [ -s "dist/$SETUP" ] || { echo "::error::missing dist/$SETUP"; exit 1; }
+          # The website (rbnbilisim.com.tr/uygulamalar) pairs a release's .exe with its .sha256.
+          (cd dist && sha256sum "$SETUP" > "$SETUP.sha256")
+          gh release create "v$V" "dist/$SETUP" "dist/$SETUP.sha256" --title "Netto $V" --notes-file notes.md --verify-tag
